@@ -1,0 +1,1 @@
+{"npm:lodash@4.17.21":[],"npm:systeminformation@4.30.0":[{"aliases":["CVE-2021-21315"],"id":"GHSA-fixture-0001","summary":"Fixture: command injection in systeminformation (CVE-2021-21315)."}]}

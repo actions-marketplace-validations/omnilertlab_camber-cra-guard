@@ -1,0 +1,35 @@
+name: "Camber CRA Guard"
+description: "Generate a CycloneDX 1.5 SBOM from your lockfiles and flag dependencies with actively exploited vulnerabilities (CISA KEV + ENISA EUVD) for EU CRA Article 14 triage."
+author: "OmniLertLab"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  fail-on-kev:
+    description: "Fail the workflow when a component matches an actively exploited vulnerability (CISA KEV or ENISA EUVD). Default: warn only."
+    required: false
+    default: "false"
+  sbom-path:
+    description: "Path to write the CycloneDX 1.5 SBOM JSON file."
+    required: false
+    default: "camber-sbom.cdx.json"
+  lockfiles:
+    description: "Comma-separated lockfile paths to parse. Default: auto-detect package-lock.json, yarn.lock, pnpm-lock.yaml, requirements.txt in the working directory."
+    required: false
+    default: ""
+  working-directory:
+    description: "Directory to look for lockfiles in."
+    required: false
+    default: "."
+outputs:
+  sbom-path:
+    description: "Path of the generated CycloneDX SBOM file."
+  components:
+    description: "Number of components in the SBOM."
+  kev-matches:
+    description: "Number of components matching a CISA KEV actively exploited vulnerability."
+  euvd-matches:
+    description: "Number of components matching an ENISA EUVD actively exploited vulnerability."
+runs:
+  using: "node20"
+  main: "index.js"

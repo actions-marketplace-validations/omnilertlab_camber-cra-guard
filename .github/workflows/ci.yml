@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Unit + fixture end-to-end tests
+        run: npm test
+
+  self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Camber CRA Guard on the test fixture (deterministic feeds)
+        id: guard
+        uses: ./
+        env:
+          CAMBER_KEV_FILE: test/fixtures/kev.json
+          CAMBER_EUVD_FILE: test/fixtures/euvd.json
+          CAMBER_OSV_FILE: test/fixtures/osv.json
+        with:
+          working-directory: test/fixtures
+          lockfiles: package-lock.json
+          sbom-path: fixture-sbom.cdx.json
+      - name: Assert fixture match detected
+        run: |
+          test "${{ steps.guard.outputs.kev-matches }}" = "1"
+          test "${{ steps.guard.outputs.euvd-matches }}" = "1"
+          test -f fixture-sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixture-sbom
+          path: fixture-sbom.cdx.json
+
+  live-smoke:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run against live KEV/EUVD/OSV feeds
+        uses: ./
+        with:
+          working-directory: test/fixtures
+          lockfiles: package-lock.json
+          sbom-path: live-sbom.cdx.json
