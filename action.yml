@@ -1,5 +1,5 @@
 name: "Camber CRA Guard"
-description: "Generate a CycloneDX 1.5 SBOM from your lockfiles and flag dependencies with actively exploited vulnerabilities (CISA KEV + ENISA EUVD) for EU CRA Article 14 triage."
+description: "CycloneDX 1.5 SBOM from lockfiles + flag actively exploited deps (CISA KEV + ENISA EUVD) for EU CRA Art. 14 triage."
 author: "OmniLertLab"
 branding:
   icon: "shield"
